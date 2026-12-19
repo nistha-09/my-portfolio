@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>2027 — The Operator Era</title>
+<meta name="claude:search" content="A personal 2027 year planner and 5×5 life bingo board with 25 goals. Each square opens a tracker (milestones, books, weekly grids, gratitude journal, budget with major-expense tokens). Aura-blue editorial design. Also known as a life bingo, yearbook or goal tracker.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--n:#101C36;--d:#263C67;--a:#557BFF;--p:#A5B8FF;--i:#DCEAFF;--s:#DCE2EE;--sl:#65738F;--bg:#F6F8FC;--fg:#101C36;--card:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1428;--fg:#eef2ff;--card:#16233f;--s:#2a3a5e;--sl:#9db0d4;--i:#263C67}}
+:root[data-theme=dark]{--bg:#0b1428;--fg:#eef2ff;--card:#16233f;--s:#2a3a5e;--sl:#9db0d4;--i:#263C67}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 Manrope,system-ui,sans-serif}
+.mono{font:11px 'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--sl)}
+h1,h2,h3,.sq b,.stat b{font-family:'Instrument Serif',Georgia,serif;font-weight:400;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--s);border-radius:10px;background:var(--bg)}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.b{background:var(--a);color:#fff;border:0;border-radius:999px;padding:9px 18px;cursor:pointer}.b.g{background:none;border:1px solid var(--s);color:inherit}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:18px;align-items:center;padding:12px 24px;background:#101C36e6;backdrop-filter:blur(8px);padding-top:calc(12px + env(safe-area-inset-top,0px))}
+nav a,nav button{color:#DCEAFF;text-decoration:none;background:none;border:0;cursor:pointer;font:12px 'IBM Plex Mono',monospace}nav span{margin-right:auto;color:#fff;font:italic 1.2rem 'Instrument Serif',serif}
+.hero{position:relative;min-height:86vh;padding:12vh 24px 8vh;color:#fff;overflow:hidden;background:radial-gradient(60% 55% at 75% 15%,#557BFF99,transparent),radial-gradient(45% 45% at 15% 85%,#A5B8FF40,transparent),#101C36}
+.hero::before{content:"";position:absolute;inset:-20%;background:radial-gradient(35% 35% at 50% 50%,#557BFF55,transparent);animation:dr 18s ease-in-out infinite alternate}
+@keyframes dr{to{transform:translate(18%,-10%) scale(1.3)}}
+#cv{position:absolute;inset:0;width:100%;height:100%}.hero>div{position:relative;max-width:980px;margin:0 auto}
+.hero .mono{color:#A5B8FF}.hero h1{font-size:clamp(5.5rem,22vw,15rem);line-height:.85;letter-spacing:-.03em;margin-top:24px}
+.hero h2{font-size:clamp(1.8rem,6vw,3.6rem);font-style:italic;color:#DCEAFF;margin-top:10px}.hero p{max-width:46ch;color:#DCEAFF}
+.hs{display:flex;flex-wrap:wrap;gap:28px;align-items:center;margin-top:28px}.hs b{font:400 2.4rem 'Instrument Serif',serif;display:block;line-height:1}
+.track{height:5px;border-radius:9px;background:#ffffff26;width:220px;overflow:hidden}.track i,.bar i{display:block;height:100%;background:var(--a);border-radius:9px;transition:width .7s}
+section{max-width:980px;margin:0 auto;padding:64px 20px}section>h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:6px}
+.sq{position:relative;overflow:hidden;aspect-ratio:1;display:flex;flex-direction:column;justify-content:space-between;text-align:left;padding:10px;border:1px solid var(--s);border-radius:14px;background:var(--card);cursor:pointer;transition:transform .25s,box-shadow .25s}
+.sq:hover{transform:translateY(-3px);box-shadow:0 12px 30px #557BFF33}.sq b{font-size:clamp(.72rem,1.9vw,1.2rem);line-height:1.08}.sm{font-size:9px}
+.pb{position:absolute;left:0;bottom:0;height:4px;width:var(--w);background:var(--a);transition:width .6s}
+.sq.done{background:linear-gradient(160deg,var(--i),var(--card));border-color:var(--a)}.sq.ln{box-shadow:0 0 0 2px var(--p)}
+.sq.bd{border-color:var(--p);background:linear-gradient(150deg,#263C67,#101C36);color:#fff}.sq.bd .mono{color:#A5B8FF}.sq.bd b{font-style:italic}
+@media(max-width:560px){.sq b{display:none}.sq{padding:6px}.sm{font-size:8px}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0}.stat{padding:16px;border:1px solid var(--s);border-radius:14px;background:var(--card)}.stat b{font-size:2.3rem;display:block;line-height:1}
+.cat{display:grid;grid-template-columns:minmax(120px,200px) 1fr 40px;gap:10px;align-items:center;margin:8px 0}
+.bar{height:6px;border-radius:9px;background:var(--s);overflow:hidden;margin:8px 0}
+dialog{border:0;border-radius:20px;padding:0;width:calc(100% - 24px);max-width:660px;background:var(--card);color:var(--fg)}dialog::backdrop{background:#101C36cc}
+.in{padding:28px;max-height:88vh;overflow:auto;position:relative}.in h2{font-size:2.2rem;line-height:1.05;margin:4px 0}.why{font-style:italic;font-family:'Instrument Serif',serif;font-size:1.2rem;margin:4px 0 10px}
+.x{position:absolute;top:12px;right:16px;background:none;border:0;font-size:1.8rem;cursor:pointer}
+.st{list-style:none;padding:0;margin:14px 0}.st li{padding:5px 0;border-bottom:1px solid var(--s)}.st label{display:flex;gap:10px;cursor:pointer}.st input{width:auto}.st .dn{text-decoration:line-through;color:var(--sl)}
+.row{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}.row>*{flex:1;min-width:110px}.row .b{flex:0}
+.wks{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:5px;margin:10px 0}
+.wk{aspect-ratio:1;border:1px solid var(--s);border-radius:8px;background:none;font:10px 'IBM Plex Mono',monospace;cursor:pointer}.wk.on{background:var(--a);color:#fff;border-color:var(--a)}.wk.now{outline:2px solid var(--p)}
+.sec{margin-top:22px;padding-top:14px;border-top:1px solid var(--s)}.li{display:flex;gap:8px;align-items:center;padding:4px 0}.li span{flex:1}.li input{width:auto}.li button{background:none;border:0;cursor:pointer;color:var(--sl)}
+.pip{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--a);margin-right:5px}.pip.u{background:var(--a)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;background:var(--n);color:#fff;padding:12px 20px;border-radius:999px;transition:.4s;z-index:20;pointer-events:none;max-width:90vw;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
+.calm *,.calm *::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}.calm #cv{display:none}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}#cv{display:none}}
+footer{padding:30px 20px;text-align:center}
+</style></head><body>
+<nav><span>The Operator Era</span><a href="#board">Board</a><a href="#year">Year</a><a href="#backup">Backup</a><button id="rm" aria-pressed="false">Calm motion</button></nav>
+<header class="hero"><canvas id="cv" aria-hidden="true"></canvas><div>
+<p class="mono">PERSONAL YEAR PLAN / VOL. 01 / 2027</p><h1>2027</h1><h2>The Operator Era.</h2>
+<p>A year of becoming, building, exploring, and showing up for myself.</p><p class="mono">25 goals. 12 months. Countless little moments.</p>
+<div class="hs"><div><b id="hp">0%</b><span class="mono">of the year’s board complete</span><div class="track"><i id="hb" style="width:0"></i></div></div>
+<div><b id="hd">–</b><span class="mono">days to the 25th birthday</span></div><a class="b" href="#board">Explore the bingo board</a></div></div></header>
+<section id="board-s"><h2 id="board">The board</h2><p>Tap a square to open its tracker. A square fills when every milestone or target in it is done.</p><div id="board-g"></div></section>
+<section id="year"><h2>The year in numbers</h2><div class="stats" id="stats"></div><h3>Progress by category</h3><div id="cats"></div></section>
+<section id="backup"><h2>Backup</h2><p>Everything is saved in this browser only (local storage). Clearing site data or switching device erases it, so copy the text below somewhere safe now and then. To restore, paste it into the box and press Restore.</p>
+<textarea id="bk" rows="5" aria-label="Backup data"></textarea><div class="row"><button class="b g" id="cp">Copy backup</button><button class="b" id="rs">Restore from box</button></div>
+<label class="mono">Birthday date <input type="date" id="bdi"></label></section>
+<footer class="mono">2027 · a record of a year spent learning, building, exploring and creating.</footer>
+<dialog id="dlg" aria-label="Goal tracker"><div class="in"></div></dialog><div id="toast" role="status"></div>
+<script>
+const G=[
+["Pass all exams for BCT","EDUCATION","The degree opens every door after it.",["List remaining subjects & exam dates","Syllabus checklist for each subject","First-round theory revision","Chapter-wise numerical practice","Solve previous-year questions","Timed mock exams","Record exam results"],""],
+["Get my Computer Engineering License","PROFESSIONAL DEVELOPMENT","Formal recognition of the work I’ve done.",["Research Nepal Engineering Council requirements","Verify eligibility & documents","Collect academic & identity documents","Understand the exam / registration process","Complete preparation","Submit the application","Record outcome & licence number"],""],
+["Land a job I’m genuinely excited about","CAREER","Work I look forward to changes the whole week.",["Define target roles & industries","Identify 20 companies","Refine CV","Update LinkedIn","Prepare role-specific materials","Submit applications","Track interviews & follow-ups","Secure an offer"],"i|Applications (company – role – status – follow-up)|0"],
+["Update my portfolio website","CAREER","My work should look as good as it is.",["Audit existing portfolio","Identify outdated content","Improve visuals & UX","Add new design projects","Improve case-study storytelling","Update the about section","Test mobile responsiveness","Publish"],""],
+["Complete 5 pencil portraits / acrylic paintings","CREATIVE","Making things slowly, with care.",[],"i|Artworks (title – medium – status)|5"],
+["Take myself on 3 solo dates","EXPERIENCES","Enjoying my own company, somewhere beautiful.",[],"i|Solo dates (place – date – budget – reflection)|3"],
+["Complete German A2 level","LEARNING","A language is a door to the places I want to go.",["A1 foundation review","A1 listening & speaking","A1 grammar & vocabulary","A2 grammar","A2 vocabulary","Reading comprehension","Listening comprehension","Speaking practice","Writing practice","Mock examination","A2 course / exam completed"],""],
+["Read 20 books from my TBR","PERSONAL DEVELOPMENT","Slow attention, rebuilt.",[],"i|Books (title – author – rating). Tick when finished|20"],
+["Exercise consistently for 12 weeks","FITNESS","A habit that outlasts the twelve weeks.",[],"g|12|Week"],
+["Reduce or eliminate added sugar","HEALTH","Gradual change, not perfection. Whole fruit and plain dairy don’t count as added sugar.",["Establish baseline consumption","Identify main sources of added sugar","Track sugary drinks & snacks for a week","Find healthier alternatives","Four consistent weeks","Write personal observations"],""],
+["IELTS diagnostic & preparation plan","HIGHER STUDIES","Know the starting point before choosing the route.",["Research IELTS Academic format","Take a diagnostic","Record Listening & Reading scores","Record Writing & Speaking assessments","Identify weak areas","Set target band","Create study schedule","Identify exam dates"],""],
+["Make a new meaningful friendship","PERSONAL LIFE","Quality and mutuality, never a number.",["Attend a social event or community activity","Join a workshop or interest group","Reconnect with someone interesting","Spend meaningful time with someone new","Reflect on a connection that feels mutual and genuine"],""],
+["Complete one AI/HCI portfolio case study","CAREER / RESEARCH","Proof that I can think and build.",["Select a meaningful problem","Define target users","Background research","Review HCI literature","Identify user needs","Write problem statement","Develop concepts","Create prototypes","Usability testing","Analyse findings","Document the process","Publish the case study"],""],
+["Complete the HCI course on YouTube","LEARNING","One video a week, no cramming.",[],"g|52|Week"],
+["Stay within a fixed budget all year","FINANCIAL INDEPENDENCE","Freedom starts with knowing where it goes.",["Set the annual budget","Log spending every month","Monthly review","Stay within budget through December"],"m"],
+["Visit somewhere I’ve never been (Mustang)","ADVENTURE","Seeing a new place resets the mind.",["Research destination & season","Explore routes","Estimate expenses","Identify accommodation","Plan itinerary","Record bookings","Complete the trip","Save photos & memories"],""],
+["Learn one technical skill I’ve been intimidated by","TECHNICAL GROWTH","AI, LLMs, agents or automation: choose one and start.",["Select one primary direction","Identify learning resources","Complete beginner tutorials","Understand fundamentals","Practical exercises","Build one small working project","Document what I learned"],""],
+["Cook 5 new dishes","FOOD & LIFESTYLE","Protein-rich, relatively light, one dessert. Biryani first.",[],"i|Dishes (name – difficulty – rating). Include biryani and one dessert|5"],
+["Shortlist Master’s programmes in Germany / Canada","HIGHER STUDIES","HCI, human-centred AI, AI governance, digital rights.",["Research universities","Record course structures","Record tuition & living costs","Admission & language requirements","Check deadlines","Research funding"],"i|Programmes (university – country – programme – tuition – deadline – interest/5)|8"],
+["Create a digital animated illustration weekly","CREATIVE PRACTICE","A visual voice comes from repetition.",[],"g|52|Week"],
+["Complete The Artist’s Way exercises","CREATIVE DEVELOPMENT","Twelve gentle weeks, no scoreboard.",[],"g|12|Week"],
+["Get my driver’s licence","INDEPENDENCE","Independence I can carry in my pocket.",["Research requirements in Nepal","Collect documents","Apply for learner’s licence","Theory preparation","Practise driving","Prepare for written exam","Prepare for practical trial","Complete exam process","Licence issued"],""],
+["Master’s application & scholarship tracker","HIGHER STUDIES","Deadlines kept in one calm place.",["Identify scholarships","Check eligibility","Research funding coverage","Prepare academic documents","Prepare CV","Draft statement of purpose","Identify referees","Request recommendations","Confirm English requirements","Track deadlines","Submit applications"],"i|Applications (programme – status: Researching / Preparing / Ready / Submitted / Interview / Accepted / Rejected)|0"],
+["Practise gratitude every day","MENTAL WELLBEING","Noticing is a skill. A missed day is just a missed day.",[],"d"],
+["Celebrate my 25th birthday","PERSONAL MILESTONE","A year I’d like to mark properly.",["Set birthday budget","Planning checklist","Outfit / inspiration moodboard","Celebration ideas","Gift wishlist","Celebrate","Write a birthday reflection"],""]];
+const K='operator-era-2027',$=s=>document.querySelector(s),e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),ld=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(x){}
+['st','it','gr','nt','fin','gt'].forEach(k=>S[k]=S[k]||{});S.m=S.m||{b:0,ex:[]};S.bd=S.bd||'2027-04-10';
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(x){toast('Storage is blocked or full. Copy a backup from the Backup section.')}};
+let tt;function toast(m,ms=3500){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms)}
+const tr=i=>G[i][4].split('|'),dn=i=>(S.it[i]||[]).filter(x=>x.d).length,sd=i=>G[i][3].filter((_,k)=>(S.st[i]||{})[k]).length,gc=i=>Object.keys(S.gr[i]||{}).length,gd=()=>Object.keys(S.gt).length,spent=()=>S.m.ex.reduce((a,x)=>a+x.a,0);
+function P(i){const t=tr(i);if(t[0]=='i'&&+t[2]>0)return Math.min(1,dn(i)/+t[2]);if(t[0]=='g')return Math.min(1,gc(i)/+t[1]);if(t[0]=='d')return Math.min(1,gd()/365);const n=G[i][3].length;return n?sd(i)/n:0}
+function sum(i){const t=tr(i);if(t[0]=='i'&&+t[2]>0)return dn(i)+'/'+t[2];if(t[0]=='g')return (+t[1]==12?'Week ':'')+gc(i)+'/'+t[1];if(t[0]=='d')return gd()+' days';if(t[0]=='m'&&spent())return 'NPR '+spent().toLocaleString();return sd(i)+'/'+G[i][3].length+' steps'}
+const L=[...Array(5)].flatMap((_,r)=>[[0,1,2,3,4].map(c=>r*5+c),[0,1,2,3,4].map(c=>c*5+r)]).concat([[0,6,12,18,24],[4,8,12,16,20]]);
+const daysTo=()=>Math.max(0,Math.ceil((new Date(S.bd+'T00:00:00')-new Date())/864e5));
+function streaks(){const d=Object.keys(S.gt).sort();let best=0,run=0,pv=null;for(const k of d){run=pv&&new Date(k)-new Date(pv)==864e5?run+1:1;best=Math.max(best,run);pv=k}
+let cur=0,c=new Date();if(!S.gt[ld(c)])c=new Date(c-864e5);while(S.gt[ld(c)]){cur++;c=new Date(c-864e5)}return[cur,best]}
+function sync(){const t=ld(new Date());G.forEach((_,i)=>{if(P(i)>=1)S.fin[i]=S.fin[i]||t;else delete S.fin[i]});
+const n=L.filter(l=>l.every(i=>P(i)>=1)).length;if(n>(S.ln||0))toast('A full line. Take a breath and enjoy it.');S.ln=n;
+if(G.every((_,i)=>P(i)>=1)&&!S.all){S.all=1;toast('All 25 squares complete. You showed up for yourself all year.',9000)}}
+function render(){const ps=G.map((_,i)=>P(i)),tot=ps.reduce((a,b)=>a+b,0)/25;
+$('#hp').textContent=Math.round(tot*100)+'%';$('#hb').style.width=tot*100+'%';$('#hd').textContent=daysTo();
+const full=new Set(L.filter(l=>l.every(i=>ps[i]>=1)).flat());
+$('#board-g').outerHTML='<div id="board-g">'+'</div>';
+$('#board-g').id='board-g';
+document.getElementById('board-g').innerHTML='<div id="bgrid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:22px">'+G.map((g,i)=>`<button class="sq ${ps[i]>=1?'done':''} ${full.has(i)?'ln':''} ${i==24?'bd':''}" data-a="o" data-i="${i}" aria-label="${i+1}. ${e(g[0])}, ${Math.round(ps[i]*100)} percent"><span class="mono">${i+1}</span><b>${e(g[0])}</b><span class="mono sm">${i==24?daysTo()+' days · ':''}${sum(i)}</span><i class="pb" style="--w:${ps[i]*100}%"></i></button>`).join('')+'</div>';
+const steps=G.reduce((a,g,i)=>a+sd(i),0),all=G.reduce((a,g)=>a+g[3].length,0),b=S.m.b;
+const st=[[ps.filter(p=>p>=1).length+'/25','goals complete'],[steps+'/'+all,'milestones ticked'],[dn(7)+'/20','books read'],[dn(4)+'/5','artworks'],[gc(19)+'/52','weekly illustrations'],[gc(13)+'/52','HCI lessons'],[gc(8)+'/12','exercise weeks'],[gd(),'gratitude days'],['NPR '+spent().toLocaleString(),b?'spent of '+b.toLocaleString():'spent (set a budget)'],[(S.it[18]||[]).length+'/8','programmes shortlisted']];
+$('#stats').innerHTML=st.map(s=>`<div class="stat"><b>${e(s[0])}</b><span class="mono">${s[1]}</span></div>`).join('');
+const cs={};G.forEach((g,i)=>(cs[g[1]]=cs[g[1]]||[]).push(ps[i]));
+$('#cats').innerHTML=Object.entries(cs).map(([k,v])=>{const a=v.reduce((x,y)=>x+y,0)/v.length;return `<div class="cat"><span class="mono">${k}</span><div class="bar" style="margin:0"><i style="width:${a*100}%"></i></div><span class="mono">${Math.round(a*100)}%</span></div>`}).join('');
+$('#bk').value=JSON.stringify(S);$('#bdi').value=S.bd}
+let cur=-1,pend=null;
+function panel(i){cur=i;const g=G[i],p=P(i),t=tr(i),sc=$('#dlg .in').scrollTop,n=+t[1];let h=`<button class="x" data-a="x" aria-label="Close">×</button><p class="mono">${String(i+1).padStart(2,'0')} · ${g[1]}</p><h2>${e(g[0])}</h2><p class="why">${e(g[2])}</p><div class="bar"><i style="width:${p*100}%"></i></div><p class="mono">${Math.round(p*100)}% complete${S.fin[i]?' · completed '+S.fin[i]:''}</p>`;
+if(g[3].length)h+=`<ul class="st">${g[3].map((s,k)=>{const o=(S.st[i]||{})[k];return `<li><label class="${o?'dn':''}"><input type="checkbox" data-a="s" data-k="${k}" ${o?'checked':''}> ${e(s)}</label></li>`}).join('')}</ul>`;
+if(t[0]=='i'){const it=S.it[i]||[];h+=`<div class="sec"><h3>${e(t[1].split(' (')[0])}</h3><p class="mono">${e(t[1].includes('(')?t[1].slice(t[1].indexOf('(')):'')}</p>${it.length?it.map((x,k)=>`<div class="li"><input type="checkbox" data-a="id" data-k="${k}" ${x.d?'checked':''} aria-label="Done"><span>${e(x.t)}</span><button data-a="ix" data-k="${k}" aria-label="Remove">✕</button></div>`).join(''):'<p class="mono">Nothing here yet. Add the first one.</p>'}<form data-f="it" class="row"><input name="t" required placeholder="Add an entry" aria-label="New entry"><button class="b">Add</button></form></div>`}
+if(t[0]=='g'){const w=Math.ceil((new Date()-new Date('2027-01-01'))/6048e5);h+=`<div class="sec"><h3>${t[2]} by week</h3><p class="mono">Tap a week when done. Missed weeks stay empty, no penalty.</p><div class="wks">${Array.from({length:n},(_,k)=>`<button class="wk ${(S.gr[i]||{})[k+1]?'on':''} ${n==52&&w==k+1?'now':''}" data-a="w" data-k="${k+1}" aria-pressed="${!!(S.gr[i]||{})[k+1]}">${k+1}</button>`).join('')}</div>${n==12&&i==8&&gc(i)>=12?'<p class="why">Twelve weeks done. Keep going: this is now a maintenance habit.</p>':''}</div>`}
+if(t[0]=='d'){const[c,b]=streaks(),td=ld(new Date());h+=`<div class="sec"><p class="mono">${gd()} days recorded · streak ${c} · longest ${b}. Up to three lines; one is enough.</p><form data-f="gt"><input type="date" name="d" value="${td}" data-f2="gd" aria-label="Date"><textarea name="x" rows="3" placeholder="Today I’m grateful for…">${e(S.gt[td]||'')}</textarea><div class="row"><button class="b">Save entry</button></div></form></div>`}
+if(t[0]=='m'){const m=S.m,mj=m.ex.filter(x=>x.maj).length,mo=Array(12).fill(0);m.ex.forEach(x=>{if(x.d&&x.d.startsWith('2027'))mo[+x.d.slice(5,7)-1]+=x.a});const mx=Math.max(1,...mo);
+h+=`<div class="sec"><form data-f="bud" class="row"><input type="number" name="b" min="0" value="${m.b||''}" placeholder="Annual budget (NPR)" aria-label="Annual budget"><button class="b">Set budget</button></form><p>Spent NPR ${spent().toLocaleString()} · ${m.b?'remaining NPR '+(m.b-spent()).toLocaleString():'no budget set'}</p><div class="bar"><i style="width:${m.b?Math.min(100,spent()/m.b*100):0}%"></i></div>
+<p>Major expense tokens: ${[0,1,2].map(k=>`<span class="pip ${k<mj?'u':''}"></span>`).join('')} <span class="mono">${3-mj} left · Gold over NPR 150,000 counts · gifts max NPR 3,000 each</span></p>
+<div style="display:flex;gap:3px;align-items:end;height:60px" aria-label="Monthly spending">${mo.map((v,k)=>`<div title="${v}" style="flex:1;background:var(--a);height:${v/mx*100}%;min-height:2px;border-radius:3px 3px 0 0"></div>`).join('')}</div><p class="mono">JAN → DEC</p>
+${pend?`<div class="sec"><b>Count NPR ${pend.a.toLocaleString()} (${e(pend.c)}) as major expense ${mj+1} of 3?</b><div class="row"><button class="b" data-a="cy">Confirm</button><button class="b g" data-a="cn">Cancel</button></div></div>`:''}
+<form data-f="ex"><div class="row"><input type="date" name="d" value="${ld(new Date())}" aria-label="Date"><select name="c" aria-label="Category">${['Food','Study','Transport','Home','Health','Gift','Gold','Travel','Other'].map(c=>`<option>${c}</option>`).join('')}</select><input type="number" name="a" min="1" required placeholder="Amount NPR" aria-label="Amount"></div><div class="row"><input name="n" placeholder="Note"><label class="li"><input type="checkbox" name="maj"> Major</label><button class="b">Log</button></div></form>
+${m.ex.map((x,k)=>({x,k})).reverse().slice(0,30).map(({x,k})=>`<div class="li"><span>${e(x.d)} · ${e(x.c)} · NPR ${x.a.toLocaleString()} ${e(x.n||'')} ${x.maj?'<b class="mono">MAJOR</b>':''} ${x.exc?'<b class="mono">EXCEPTION: over gift limit</b>':''}</span><button data-a="xd" data-k="${k}" aria-label="Delete">✕</button></div>`).join('')}</div>`}
+if(i==24)h+=`<div class="sec"><p class="why">${daysTo()} days to go.</p></div>`;
+h+=`<div class="sec"><label class="mono" for="nt">Notes & reflections</label><textarea id="nt" rows="4" data-a="n">${e(S.nt[i]||'')}</textarea></div>`;
+const d=$('#dlg');$('#dlg .in').innerHTML=h;if(!d.open)d.showModal();$('#dlg .in').scrollTop=sc}
+function upd(){sync();save();render();if(cur>=0&&$('#dlg').open)panel(cur)}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=cur,k=b.dataset.k;
+if(a=='o'){pend=null;cur=+b.dataset.i;$('#dlg .in').scrollTop=0;return panel(cur)}if(a=='x')return $('#dlg').close();if(a=='n')return;
+if(a=='s'){(S.st[i]=S.st[i]||{})[k]=b.checked}
+else if(a=='id')S.it[i][k].d=b.checked;else if(a=='ix')S.it[i].splice(k,1);
+else if(a=='w'){S.gr[i]=S.gr[i]||{};S.gr[i][k]?delete S.gr[i][k]:S.gr[i][k]=1}
+else if(a=='xd')S.m.ex.splice(k,1);else if(a=='cy'){S.m.ex.push(pend);pend=null}else if(a=='cn')pend=null;else return;upd()});
+document.addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target,a=f.dataset.f,i=cur,v=Object.fromEntries(new FormData(f));
+if(a=='it'&&v.t.trim())(S.it[i]=S.it[i]||[]).push({t:v.t.trim(),d:false});
+else if(a=='gt'){const t=v.x.trim();t?S.gt[v.d]=t:delete S.gt[v.d];toast(t?'Saved.':'Entry cleared.')}
+else if(a=='bud')S.m.b=+v.b||0;
+else if(a=='ex'){const x={d:v.d,c:v.c,a:Math.round(+v.a),n:v.n,maj:!!v.maj||(v.c=='Gold'&&+v.a>150000),exc:v.c=='Gift'&&+v.a>3000};
+if(x.maj){if(S.m.ex.filter(y=>y.maj).length>=3){toast('All three major-expense tokens are used.');return}pend=x;return panel(i)}S.m.ex.push(x)}upd()});
+document.addEventListener('input',ev=>{if(ev.target.dataset.a=='n'){S.nt[cur]=ev.target.value;save()}});
+document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset.f2=='gd'){t.form.x.value=S.gt[t.value]||''}if(t.id=='bdi'&&t.value){S.bd=t.value;upd()}});
+$('#cp').onclick=async()=>{const t=$('#bk');t.select();try{await navigator.clipboard.writeText(t.value);toast('Backup copied.')}catch(x){toast('Text selected. Press Ctrl/Cmd+C to copy.')}};
+$('#rs').onclick=()=>{try{const o=JSON.parse($('#bk').value);if(typeof o!='object'||!o.st)throw 0;S=o;upd();toast('Restored.')}catch(x){toast('That text isn’t a valid backup.')}};
+$('#rm').onclick=()=>{const c=document.documentElement.classList.toggle('calm');$('#rm').setAttribute('aria-pressed',c);S.rm=c;save()};if(S.rm)document.documentElement.classList.add('calm');
+(function(){const c=$('#cv'),x=c.getContext('2d');let w,h,ps=[];const rs=()=>{w=c.width=c.offsetWidth;h=c.height=c.offsetHeight};rs();addEventListener('resize',rs);
+ps=Array.from({length:40},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.4,v:Math.random()*.0004+.0001}));
+(function f(){if(!document.documentElement.classList.contains('calm')){x.clearRect(0,0,w,h);ps.forEach(p=>{p.y-=p.v;if(p.y<0)p.y=1;x.fillStyle='rgba(165,184,255,.55)';x.beginPath();x.arc(p.x*w,p.y*h,p.r,0,7);x.fill()})}requestAnimationFrame(f)})()})();
+sync();save();render();
+</script></body></html>
