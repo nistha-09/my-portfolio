@@ -14,10 +14,20 @@ const sql = () => {
 function authorized(request: NextRequest) {
   const expected = process.env.PLANNER_PASSCODE;
   const supplied = request.headers.get("x-passcode") ?? "";
-  if (!expected || !supplied) return false;
-  const a = Buffer.from(expected);
+  const a = Buffer.from(expected ?? "");
   const b = Buffer.from(supplied);
-  return a.length === b.length && timingSafeEqual(a, b);
+  const matches = Boolean(expected && supplied && a.length === b.length && timingSafeEqual(a, b));
+
+  // Diagnostic metadata only: never log either passcode.
+  console.info("[planner-auth]", {
+    expectedConfigured: Boolean(expected),
+    expectedLength: a.length,
+    suppliedPresent: Boolean(supplied),
+    suppliedLength: b.length,
+    matches,
+  });
+
+  return matches;
 }
 
 function unauthorized() {
