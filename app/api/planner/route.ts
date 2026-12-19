@@ -4,11 +4,13 @@ import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const revalidate = 0;
+export const fetchCache = "force-no-store";
 
 const sql = () => {
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error("DATABASE_URL is not configured");
-  return neon(url);
+  return neon(url, { fetchOptions: { cache: "no-store" } });
 };
 
 function authorized(request: NextRequest) {
@@ -18,7 +20,6 @@ function authorized(request: NextRequest) {
   const b = Buffer.from(supplied);
   const matches = Boolean(expected && supplied && a.length === b.length && timingSafeEqual(a, b));
 
-  // Diagnostic metadata only: never log either passcode.
   console.info("[planner-auth]", {
     expectedConfigured: Boolean(expected),
     expectedLength: a.length,
@@ -39,10 +40,11 @@ export async function GET(request: NextRequest) {
 
   try {
     const db = sql();
-    const rows = await db`SELECT data FROM planner_state WHERE id = 'operator-era-2027' LIMIT 1`;
-    return NextResponse.json({ data: rows[0]?.data ?? {} }, {
-      headers: { "Cache-Control": "no-store, max-age=0" },
-    });
+    const rows = await db`SELECT data, updated_at FROM planner_state WHERE id = 'operator-era-2027' LIMIT 1`;
+    return NextResponse.json(
+      { data: rows[0]?.data ?? {}, updatedAt: rows[0]?.updated_at ?? null },
+      { headers: { "Cache-Control": "no-store, max-age=0" } }
+    );
   } catch (error) {
     console.error("Planner load failed", error);
     return NextResponse.json({ error: "Could not load planner data" }, { status: 500 });
