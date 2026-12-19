@@ -48,7 +48,7 @@ dialog{border:0;border-radius:20px;padding:0;width:calc(100% - 24px);max-width:6
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}#cv{display:none}}
 footer{padding:30px 20px;text-align:center}
 </style></head><body>
-<nav><span>The Operator Era</span><a href="#board">Board</a><a href="#year">Year</a><a href="#backup">Backup</a><button id="rm" aria-pressed="false">Calm motion</button></nav>
+<nav><span>The Operator Era</span><a href="#board">Board</a><a href="#year">Year</a><em id="ss" style="font:normal 11px 'IBM Plex Mono',monospace;color:#A5B8FF"></em><button id="rm" aria-pressed="false">Calm motion</button></nav>
 <header class="hero"><canvas id="cv" aria-hidden="true"></canvas><div>
 <p class="mono">PERSONAL YEAR PLAN / VOL. 01 / 2027</p><h1>2027</h1><h2>The Operator Era.</h2>
 <p>A year of becoming, building, exploring, and showing up for myself.</p><p class="mono">25 goals. 12 months. Countless little moments.</p>
@@ -56,11 +56,8 @@ footer{padding:30px 20px;text-align:center}
 <div><b id="hd">–</b><span class="mono">days to the 25th birthday</span></div><a class="b" href="#board">Explore the bingo board</a></div></div></header>
 <section id="board-s"><h2 id="board">The board</h2><p>Tap a square to open its tracker. A square fills when every milestone or target in it is done.</p><div id="board-g"></div></section>
 <section id="year"><h2>The year in numbers</h2><div class="stats" id="stats"></div><h3>Progress by category</h3><div id="cats"></div></section>
-<section id="backup"><h2>Backup</h2><p>Everything is saved in this browser only (local storage). Clearing site data or switching device erases it, so copy the text below somewhere safe now and then. To restore, paste it into the box and press Restore.</p>
-<textarea id="bk" rows="5" aria-label="Backup data"></textarea><div class="row"><button class="b g" id="cp">Copy backup</button><button class="b" id="rs">Restore from box</button></div>
-<label class="mono">Birthday date <input type="date" id="bdi"></label></section>
 <footer class="mono">2027 · a record of a year spent learning, building, exploring and creating.</footer>
-<dialog id="dlg" aria-label="Goal tracker"><div class="in"></div></dialog><div id="toast" role="status"></div>
+<dialog id="dlg" aria-label="Goal tracker"><div class="in"></div></dialog><dialog id="lk" aria-label="Unlock"><form class="in" id="lf"><h2>Private planner</h2><p>Enter your passcode to load and save your year.</p><input type="password" id="pw" autocomplete="current-password" aria-label="Passcode" required><p class="mono" id="le"></p><div class="row"><button class="b">Unlock</button></div></form></dialog><div id="toast" role="status"></div>
 <script>
 const G=[
 ["Pass all exams for BCT","EDUCATION","The degree opens every door after it.",["List remaining subjects & exam dates","Syllabus checklist for each subject","First-round theory revision","Chapter-wise numerical practice","Solve previous-year questions","Timed mock exams","Record exam results"],""],
@@ -89,9 +86,16 @@ const G=[
 ["Practise gratitude every day","MENTAL WELLBEING","Noticing is a skill. A missed day is just a missed day.",[],"d"],
 ["Celebrate my 25th birthday","PERSONAL MILESTONE","A year I’d like to mark properly.",["Set birthday budget","Planning checklist","Outfit / inspiration moodboard","Celebration ideas","Gift wishlist","Celebrate","Write a birthday reflection"],""]];
 const K='operator-era-2027',$=s=>document.querySelector(s),e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),ld=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
-let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(x){}
-['st','it','gr','nt','fin','gt'].forEach(k=>S[k]=S[k]||{});S.m=S.m||{b:0,ex:[]};S.bd=S.bd||'2027-04-10';
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(x){toast('Storage is blocked or full. Copy a backup from the Backup section.')}};
+let S={};
+const norm=()=>{['st','it','gr','nt','fin','gt'].forEach(k=>S[k]=S[k]||{});S.m=S.m||{b:0,ex:[]};S.bd=S.bd||'2027-04-10'};norm();
+const API='/api/planner',setStatus=t=>{$('#ss').textContent=t};let pc='',ok=false,pt;try{pc=sessionStorage.getItem(K+'-pc')||''}catch(x){}
+const hd=()=>({'Content-Type':'application/json','x-passcode':pc});
+const save=()=>{if(!ok)return;S._t=Date.now();push()};
+function push(){if(!ok)return;setStatus('Saving…');clearTimeout(pt);pt=setTimeout(async()=>{try{const r=await fetch(API,{method:'PUT',headers:hd(),body:JSON.stringify(S)});if(r.status==401)return lock('Passcode no longer matches.');if(!r.ok)throw new Error('Save failed');setStatus('Saved to your site')}catch(x){setStatus('Save failed. Check your connection and try changing something again.')}},700)}
+function lock(m){ok=false;$('#le').textContent=m||'';if(!$('#lk').open)$('#lk').showModal()}
+async function boot(){if(!pc)return lock();setStatus('Loading…');try{const r=await fetch(API,{headers:hd(),cache:'no-store'});if(r.status==401)return lock('Wrong passcode.');if(!r.ok)throw new Error('Could not load planner data');const j=await r.json();S=j.data||{};norm();ok=true;sync();render();setStatus('Loaded from server')}catch(x){ok=false;setStatus('Could not load saved progress');$('#le').textContent='Could not connect to the planner database. Check your connection and try again.';if(!$('#lk').open)$('#lk').showModal()}}
+$('#lk').addEventListener('cancel',v=>v.preventDefault());
+$('#lf').onsubmit=v=>{v.preventDefault();pc=$('#pw').value;try{sessionStorage.setItem(K+'-pc',pc)}catch(x){}$('#lk').close();boot()};
 let tt;function toast(m,ms=3500){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms)}
 const tr=i=>G[i][4].split('|'),dn=i=>(S.it[i]||[]).filter(x=>x.d).length,sd=i=>G[i][3].filter((_,k)=>(S.st[i]||{})[k]).length,gc=i=>Object.keys(S.gr[i]||{}).length,gd=()=>Object.keys(S.gt).length,spent=()=>S.m.ex.reduce((a,x)=>a+x.a,0);
 function P(i){const t=tr(i);if(t[0]=='i'&&+t[2]>0)return Math.min(1,dn(i)/+t[2]);if(t[0]=='g')return Math.min(1,gc(i)/+t[1]);if(t[0]=='d')return Math.min(1,gd()/365);const n=G[i][3].length;return n?sd(i)/n:0}
@@ -114,7 +118,7 @@ const st=[[ps.filter(p=>p>=1).length+'/25','goals complete'],[steps+'/'+all,'mil
 $('#stats').innerHTML=st.map(s=>`<div class="stat"><b>${e(s[0])}</b><span class="mono">${s[1]}</span></div>`).join('');
 const cs={};G.forEach((g,i)=>(cs[g[1]]=cs[g[1]]||[]).push(ps[i]));
 $('#cats').innerHTML=Object.entries(cs).map(([k,v])=>{const a=v.reduce((x,y)=>x+y,0)/v.length;return `<div class="cat"><span class="mono">${k}</span><div class="bar" style="margin:0"><i style="width:${a*100}%"></i></div><span class="mono">${Math.round(a*100)}%</span></div>`}).join('');
-$('#bk').value=JSON.stringify(S);$('#bdi').value=S.bd}
+}
 let cur=-1,pend=null;
 function panel(i){cur=i;const g=G[i],p=P(i),t=tr(i),sc=$('#dlg .in').scrollTop,n=+t[1];let h=`<button class="x" data-a="x" aria-label="Close">×</button><p class="mono">${String(i+1).padStart(2,'0')} · ${g[1]}</p><h2>${e(g[0])}</h2><p class="why">${e(g[2])}</p><div class="bar"><i style="width:${p*100}%"></i></div><p class="mono">${Math.round(p*100)}% complete${S.fin[i]?' · completed '+S.fin[i]:''}</p>`;
 if(g[3].length)h+=`<ul class="st">${g[3].map((s,k)=>{const o=(S.st[i]||{})[k];return `<li><label class="${o?'dn':''}"><input type="checkbox" data-a="s" data-k="${k}" ${o?'checked':''}> ${e(s)}</label></li>`}).join('')}</ul>`;
@@ -128,10 +132,10 @@ h+=`<div class="sec"><form data-f="bud" class="row"><input type="number" name="b
 ${pend?`<div class="sec"><b>Count NPR ${pend.a.toLocaleString()} (${e(pend.c)}) as major expense ${mj+1} of 3?</b><div class="row"><button class="b" data-a="cy">Confirm</button><button class="b g" data-a="cn">Cancel</button></div></div>`:''}
 <form data-f="ex"><div class="row"><input type="date" name="d" value="${ld(new Date())}" aria-label="Date"><select name="c" aria-label="Category">${['Food','Study','Transport','Home','Health','Gift','Gold','Travel','Other'].map(c=>`<option>${c}</option>`).join('')}</select><input type="number" name="a" min="1" required placeholder="Amount NPR" aria-label="Amount"></div><div class="row"><input name="n" placeholder="Note"><label class="li"><input type="checkbox" name="maj"> Major</label><button class="b">Log</button></div></form>
 ${m.ex.map((x,k)=>({x,k})).reverse().slice(0,30).map(({x,k})=>`<div class="li"><span>${e(x.d)} · ${e(x.c)} · NPR ${x.a.toLocaleString()} ${e(x.n||'')} ${x.maj?'<b class="mono">MAJOR</b>':''} ${x.exc?'<b class="mono">EXCEPTION: over gift limit</b>':''}</span><button data-a="xd" data-k="${k}" aria-label="Delete">✕</button></div>`).join('')}</div>`}
-if(i==24)h+=`<div class="sec"><p class="why">${daysTo()} days to go.</p></div>`;
+if(i==24)h+=`<div class="sec"><p class="why">${daysTo()} days to go.</p><label class="mono">Birthday date <input type="date" id="bdi" value="${S.bd}"></label></div>`;
 h+=`<div class="sec"><label class="mono" for="nt">Notes & reflections</label><textarea id="nt" rows="4" data-a="n">${e(S.nt[i]||'')}</textarea></div>`;
 const d=$('#dlg');$('#dlg .in').innerHTML=h;if(!d.open)d.showModal();$('#dlg .in').scrollTop=sc}
-function upd(){sync();save();render();if(cur>=0&&$('#dlg').open)panel(cur)}
+function upd(){sync();render();save();if(cur>=0&&$('#dlg').open)panel(cur)}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=cur,k=b.dataset.k;
 if(a=='o'){pend=null;cur=+b.dataset.i;$('#dlg .in').scrollTop=0;return panel(cur)}if(a=='x')return $('#dlg').close();if(a=='n')return;
 if(a=='s'){(S.st[i]=S.st[i]||{})[k]=b.checked}
@@ -146,11 +150,9 @@ else if(a=='ex'){const x={d:v.d,c:v.c,a:Math.round(+v.a),n:v.n,maj:!!v.maj||(v.c
 if(x.maj){if(S.m.ex.filter(y=>y.maj).length>=3){toast('All three major-expense tokens are used.');return}pend=x;return panel(i)}S.m.ex.push(x)}upd()});
 document.addEventListener('input',ev=>{if(ev.target.dataset.a=='n'){S.nt[cur]=ev.target.value;save()}});
 document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset.f2=='gd'){t.form.x.value=S.gt[t.value]||''}if(t.id=='bdi'&&t.value){S.bd=t.value;upd()}});
-$('#cp').onclick=async()=>{const t=$('#bk');t.select();try{await navigator.clipboard.writeText(t.value);toast('Backup copied.')}catch(x){toast('Text selected. Press Ctrl/Cmd+C to copy.')}};
-$('#rs').onclick=()=>{try{const o=JSON.parse($('#bk').value);if(typeof o!='object'||!o.st)throw 0;S=o;upd();toast('Restored.')}catch(x){toast('That text isn’t a valid backup.')}};
 $('#rm').onclick=()=>{const c=document.documentElement.classList.toggle('calm');$('#rm').setAttribute('aria-pressed',c);S.rm=c;save()};if(S.rm)document.documentElement.classList.add('calm');
 (function(){const c=$('#cv'),x=c.getContext('2d');let w,h,ps=[];const rs=()=>{w=c.width=c.offsetWidth;h=c.height=c.offsetHeight};rs();addEventListener('resize',rs);
 ps=Array.from({length:40},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.4,v:Math.random()*.0004+.0001}));
 (function f(){if(!document.documentElement.classList.contains('calm')){x.clearRect(0,0,w,h);ps.forEach(p=>{p.y-=p.v;if(p.y<0)p.y=1;x.fillStyle='rgba(165,184,255,.55)';x.beginPath();x.arc(p.x*w,p.y*h,p.r,0,7);x.fill()})}requestAnimationFrame(f)})()})();
-sync();save();render();
+boot();
 </script></body></html>
